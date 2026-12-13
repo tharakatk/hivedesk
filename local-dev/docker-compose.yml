@@ -1,0 +1,48 @@
+# Local infrastructure for HiveDesk. The API and portal run on the host
+# (dotnet run / pnpm dev) so they hot-reload; everything they depend on runs here.
+#
+#   docker compose -f local-dev/docker-compose.yml up -d
+#
+# Credentials below are for this local stack only.
+name: hivedesk
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: hivedesk
+      POSTGRES_USER: hivedesk
+      POSTGRES_PASSWORD: hivedesk-local-only
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hivedesk -d hivedesk"]
+      interval: 5s
+      retries: 10
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    # Dev mode: in-memory H2 store, HTTP allowed. The realm (clients, roles,
+    # demo users) is imported from ./keycloak on every start.
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro
+
+  # Traces, metrics and structured logs from the API: http://localhost:18888
+  aspire-dashboard:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:9.5
+    environment:
+      ASPIRE_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"
+    ports:
+      - "18888:18888"
+      - "4317:18889"
+
+volumes:
+  pgdata:

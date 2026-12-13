@@ -1,0 +1,20 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+*.trx
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+# Env and local
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.claude/

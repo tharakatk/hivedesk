@@ -1,0 +1,78 @@
+{
+  "realm": "hivedesk",
+  "displayName": "HiveDesk",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "accessTokenLifespan": 900,
+  "roles": {
+    "realm": [
+      { "name": "member", "description": "Can book spaces and see their own bookings and invoices." },
+      { "name": "admin", "description": "Manages spaces, checks members out and records payments." }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "hivedesk-portal",
+      "name": "HiveDesk portal",
+      "description": "Single-page app. Public client using Authorization Code + PKCE.",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "hivedesk-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "hivedesk-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "hivedesk-api",
+      "name": "HiveDesk API",
+      "description": "Resource server. Exists so tokens can name it as their audience.",
+      "enabled": true,
+      "publicClient": false,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    }
+  ],
+  "users": [
+    {
+      "username": "ada",
+      "email": "ada@hivedesk.local",
+      "firstName": "Ada",
+      "lastName": "Admin",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "ada", "temporary": false }],
+      "realmRoles": ["admin", "member"]
+    },
+    {
+      "username": "mo",
+      "email": "mo@hivedesk.local",
+      "firstName": "Mo",
+      "lastName": "Member",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "mo", "temporary": false }],
+      "realmRoles": ["member"]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\HiveDesk.BuildingBlocks\HiveDesk.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\..\Spaces\HiveDesk.Modules.Spaces.Contracts\HiveDesk.Modules.Spaces.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="HiveDesk.UnitTests" />
+    <!-- EF Core migrations tooling needs to see the internal DbContext. -->
+    <InternalsVisibleTo Include="HiveDesk.Api" />
+  </ItemGroup>
+
+</Project>

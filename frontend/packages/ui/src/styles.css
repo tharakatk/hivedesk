@@ -1,0 +1,212 @@
+:root {
+  --hd-bg: #f6f5f1;
+  --hd-surface: #ffffff;
+  --hd-text: #1d1b16;
+  --hd-muted: #6b675d;
+  --hd-border: #e3dfd4;
+  --hd-accent: #c47f00;
+  --hd-accent-strong: #9a6400;
+  --hd-accent-text: #ffffff;
+  --hd-danger: #b3261e;
+  --hd-success: #1f7a4d;
+  --hd-info: #2457a6;
+  --hd-radius: 10px;
+  --hd-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hd-bg: #15140f;
+    --hd-surface: #1f1d17;
+    --hd-text: #f1ede3;
+    --hd-muted: #a39e90;
+    --hd-border: #34312a;
+    --hd-accent: #f0a521;
+    --hd-accent-strong: #ffbf4d;
+    --hd-accent-text: #1d1b16;
+    --hd-danger: #ff8a80;
+    --hd-success: #6fd3a0;
+    --hd-info: #8fb4ff;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--hd-bg);
+  color: var(--hd-text);
+  font-family: var(--hd-font);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0;
+}
+
+.hd-button {
+  font: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.hd-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.hd-button--primary {
+  background: var(--hd-accent);
+  color: var(--hd-accent-text);
+}
+.hd-button--primary:hover:not(:disabled) {
+  background: var(--hd-accent-strong);
+}
+.hd-button--secondary {
+  background: transparent;
+  color: var(--hd-text);
+  border-color: var(--hd-border);
+}
+.hd-button--secondary:hover:not(:disabled) {
+  border-color: var(--hd-muted);
+}
+.hd-button--danger {
+  background: transparent;
+  color: var(--hd-danger);
+  border-color: currentColor;
+}
+
+.hd-card {
+  background: var(--hd-surface);
+  border: 1px solid var(--hd-border);
+  border-radius: var(--hd-radius);
+  padding: 1.25rem;
+}
+.hd-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.hd-card__header h2 {
+  font-size: 1.05rem;
+}
+.hd-card__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hd-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+.hd-badge--info {
+  color: var(--hd-info);
+}
+.hd-badge--success {
+  color: var(--hd-success);
+}
+.hd-badge--muted {
+  color: var(--hd-muted);
+}
+
+.hd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.hd-field__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--hd-muted);
+}
+.hd-field input,
+.hd-field select {
+  font: inherit;
+  color: inherit;
+  background: var(--hd-bg);
+  border: 1px solid var(--hd-border);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+}
+.hd-field input:focus,
+.hd-field select:focus {
+  outline: 2px solid var(--hd-accent);
+  outline-offset: 1px;
+}
+.hd-field__error {
+  color: var(--hd-danger);
+  font-size: 0.8rem;
+}
+
+.hd-notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1px solid currentColor;
+}
+.hd-notice--error {
+  color: var(--hd-danger);
+}
+.hd-notice--success {
+  color: var(--hd-success);
+}
+.hd-notice__close {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.hd-empty {
+  color: var(--hd-muted);
+  margin: 0;
+}
+
+.hd-table-wrap {
+  overflow-x: auto;
+}
+.hd-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.hd-table th {
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--hd-muted);
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--hd-border);
+}
+.hd-table td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--hd-border);
+  vertical-align: middle;
+}
+.hd-table tr:last-child td {
+  border-bottom: none;
+}
+.hd-table td.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}

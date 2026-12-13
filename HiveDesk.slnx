@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/backend/" />
+  <Folder Name="/backend/src/" />
+  <Folder Name="/backend/src/Bootstrapper/">
+    <Project Path="backend/src/Bootstrapper/HiveDesk.Api/HiveDesk.Api.csproj" />
+  </Folder>
+  <Folder Name="/backend/src/BuildingBlocks/">
+    <Project Path="backend/src/BuildingBlocks/HiveDesk.BuildingBlocks/HiveDesk.BuildingBlocks.csproj" />
+  </Folder>
+  <Folder Name="/backend/src/Modules/" />
+  <Folder Name="/backend/src/Modules/Billing/">
+    <Project Path="backend/src/Modules/Billing/HiveDesk.Modules.Billing/HiveDesk.Modules.Billing.csproj" />
+  </Folder>
+  <Folder Name="/backend/src/Modules/Bookings/">
+    <Project Path="backend/src/Modules/Bookings/HiveDesk.Modules.Bookings.Contracts/HiveDesk.Modules.Bookings.Contracts.csproj" />
+    <Project Path="backend/src/Modules/Bookings/HiveDesk.Modules.Bookings/HiveDesk.Modules.Bookings.csproj" />
+  </Folder>
+  <Folder Name="/backend/src/Modules/Spaces/">
+    <Project Path="backend/src/Modules/Spaces/HiveDesk.Modules.Spaces.Contracts/HiveDesk.Modules.Spaces.Contracts.csproj" />
+    <Project Path="backend/src/Modules/Spaces/HiveDesk.Modules.Spaces/HiveDesk.Modules.Spaces.csproj" />
+  </Folder>
+  <Folder Name="/backend/tests/">
+    <Project Path="backend/tests/HiveDesk.ArchitectureTests/HiveDesk.ArchitectureTests.csproj" />
+    <Project Path="backend/tests/HiveDesk.IntegrationTests/HiveDesk.IntegrationTests.csproj" />
+    <Project Path="backend/tests/HiveDesk.UnitTests/HiveDesk.UnitTests.csproj" />
+  </Folder>
+</Solution>
